@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/search", "destination": "https://music-api-ytall.vercel.app/search" }
+  ]
+}
