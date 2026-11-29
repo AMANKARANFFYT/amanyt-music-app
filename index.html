@@ -28,6 +28,9 @@ h1{font-size:34px;font-weight:800;line-height:1.1}
 .sh h2{font-size:21px;font-weight:700}.sh span{color:var(--mut);font-size:13px}
 .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
+.row{scroll-padding-left:20px}
+.hero{background-size:135% auto!important;background-position:center!important}
+.cd .im,.li .im,#mini .im{background-size:auto 136%!important;background-position:center!important}
 .hero{flex:0 0 84%;height:220px;border-radius:28px;position:relative;overflow:hidden;background:#222 center/cover;scroll-snap-align:start;text-align:left}
 .hero::after,.cd .im::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(7,7,11,.92))}
 .hero .t{position:absolute;left:18px;right:80px;bottom:16px;z-index:1}
@@ -84,6 +87,24 @@ nav button svg{font-size:24px}nav button.on{color:#a78bfa;font-weight:600}
 .q.open{display:block}
 .q>div{position:absolute;left:0;right:0;bottom:0;max-height:70%;overflow-y:auto;background:#12121a;border-radius:28px 28px 0 0;padding:20px}
 .q h3{margin-bottom:8px}
+.seg{display:flex;gap:8px;margin:18px 0 8px}
+.seg button{flex:1;padding:10px 0;border-radius:99px;background:var(--card);color:var(--mut);font-size:14px;font-weight:600}
+.seg button.on{background:var(--g);color:#fff}
+.btn{background:var(--g);border-radius:16px;padding:12px 18px;font-weight:600;font-size:14px;color:#fff}
+.btn.gh{background:var(--card);border:1px solid var(--line);color:var(--tx)}
+.btn.wide{width:100%;margin-top:10px}
+.pc{display:flex;align-items:center;gap:14px;width:100%;padding:12px;background:var(--card);border-radius:18px;margin-top:10px;text-align:left}
+.pc .im,.li .im.pi{width:52px;height:52px;border-radius:14px;background:var(--g);display:grid;place-items:center;font-size:24px;flex:none}
+.pc b{display:block;font-size:15px}.pc small{color:var(--mut);font-size:12px}
+.nw{display:flex;gap:10px;margin-top:14px}
+.nw input,.set input{flex:1;width:100%;background:#0d0d14;border:1px solid var(--line);border-radius:14px;padding:0 14px;color:#fff;font:inherit;height:46px;outline:0}
+.av{width:72px;height:72px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-size:30px;font-weight:700;flex:none}
+.set{background:var(--card);border-radius:20px;padding:16px;margin-top:16px}
+.set h4{font-size:13px;color:var(--mut);font-weight:500;margin-bottom:10px}
+.set p{color:var(--mut);font-size:13px;line-height:1.6}
+.gear{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#111118;font-size:22px;display:grid;place-items:center;flex:none}
+.bk{font-size:14px;color:var(--mut);padding:4px 0 10px}
+.ph{display:flex;gap:10px;margin:14px 0}.ph .btn{flex:1}
 </style>
 </head>
 <body>
@@ -100,7 +121,7 @@ nav button svg{font-size:24px}nav button.on{color:#a78bfa;font-weight:600}
 <nav>
   <button data-tab="home" class="on"><svg viewBox="0 0 24 24"><path d="M12 3 3 11h2v9h5v-6h4v6h5v-9h2z"/></svg>Home</button>
   <button data-tab="search"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.2 12.6l5.1 5.1 1.4-1.4-5.1-5.1A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>Search</button>
-  <button data-tab="liked"><svg viewBox="0 0 24 24"><path d="M12 21 10.6 19.7C5.4 15 2 11.900 2 8.100 2 5 4.400 3 7.200 3c1.700 0 3.400.8 4.800 2.100C13.400 3.800 15.100 3 16.800 3 19.600 3 22 5 22 8.100c0 3.800-3.400 6.900-8.600 11.600z"/></svg>Liked</button>
+  <button data-tab="library"><svg viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>Library</button>
 </nav>
 
 <section id="full">
@@ -119,6 +140,7 @@ nav button svg{font-size:24px}nav button.on{color:#a78bfa;font-weight:600}
   <div class="ex">
     <button id="flike"></button>
     <button id="sleep"></button>
+    <button id="addpl"></button>
     <button id="share"></button>
   </div>
 </section>
@@ -148,6 +170,7 @@ const I = {
   heart:'<svg viewBox="0 0 24 24"><path d="M12 21 10.600 19.700C5.400 15 2 11.900 2 8.100 2 5 4.400 3 7.200 3c1.700 0 3.400.8 4.800 2.100C13.400 3.800 15.100 3 16.800 3 19.600 3 22 5 22 8.100c0 3.800-3.400 6.900-8.600 11.600z"/></svg>',
   moon:'<svg viewBox="0 0 24 24"><path d="M21 13.500A9 9 0 0 1 10.500 3a9 9 0 1 0 10.500 10.500z"/></svg>',
   share:'<svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2 .8l-7-4a3 3 0 0 0 0-1.600l7-4A3 3 0 1 0 15 5l-7 4a3 3 0 1 0 0 6l7 4a3 3 0 1 0 3-3z"/></svg>',
+  list:'<svg viewBox="0 0 24 24"><path d="M3 6h12v2H3zm0 5h12v2H3zm0 5h8v2H3zm14-1v-3h2v3h3v2h-3v3h-2v-3h-3v-2z"/></svg>',
   gear:'<svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.500 5 1.800 1.400-2 3.400-2.100-.8a7.800 7.800 0 0 1-1.700 1l-.3 2.200h-4l-.3-2.200a7.800 7.800 0 0 1-1.700-1l-2.100.8-2-3.400L5.500 13a8 8 0 0 1 0-2L3.700 9.600l2-3.400 2.100.8a7.800 7.800 0 0 1 1.700-1l.3-2.200h4l.3 2.200a7.800 7.800 0 0 1 1.700 1l2.100-.8 2 3.400L18.500 11a8 8 0 0 1 0 2z"/></svg>'
 };
 /* ====== HELPERS ====== */
@@ -164,7 +187,7 @@ async function search(q, limit=12){
   return (j.results||[]).filter(x => x && /^[\w-]{11}$/.test(x.id||"")).map(x => ({id:x.id, title:x.title||"Unknown", artist:x.artist||""}));
 }
 /* ====== STATE ====== */
-let liked = ld("liked", []), recent = ld("recent", []);
+let liked = ld("liked", []), recent = ld("recent", []), pls = ld("pls", []), uname = ld("name", "Aman"), libTab = "liked", sheetTrack = null;
 const LISTS = {}, CACHE = {};
 let errs = 0, queue = [], idx = -1, yt, ready = false, shuffle = false, repeat = 0, tab = "home", sleepT = null, sleepMin = 0;
 const cur = () => queue[idx];
@@ -179,7 +202,7 @@ async function renderHome(){
   const app = $("#app");
   const hr = new Date().getHours();
   const greet = hr<12 ? "Good Morning" : hr<17 ? "Good Afternoon" : "Good Evening";
-  app.innerHTML = `<div class="top"><div><div class="hi">${greet}</div><h1>Aman <span class="gt">Music</span></h1><div class="by">by <b class="gt">AMANKARANYTFF</b></div></div></div>
+  app.innerHTML = `<div class="top"><div><div class="hi">${greet}, ${esc(uname)}</div><h1>Aman <span class="gt">Music</span></h1><div class="by">by <b class="gt">AMANKARANYTFF</b></div></div><button class="gear" data-act="settings" aria-label="Settings">${I.gear}</button></div>
   <div class="sb" id="fakesb">${'<svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.200 12.600l5.100 5.100 1.400-1.400-5.100-5.100A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>'}<span style="color:var(--mut)">Gaane, artist, mood dhundho...</span></div>
   <div id="rec"></div>${SECTIONS.map(s=>`<div class="sec" id="s-${s.k}"><div class="sh"><h2>${s.t}</h2></div><div class="row"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>`).join("")}`;
   $("#fakesb").onclick = () => go("search");
@@ -197,8 +220,8 @@ async function renderHome(){
 }
 function renderRecent(){
   const el = $("#rec"); if (!el || !recent.length) return;
-  LISTS.recent = recent;
-  el.innerHTML = `<div class="sec"><div class="sh"><h2>Recently Played</h2><span>${recent.length} songs</span></div><div class="row">${recent.map(t=>cardHTML("recent",t)).join("")}</div></div>`;
+  LISTS.recent = recent.slice(0,12);
+  el.innerHTML = `<div class="sec"><div class="sh"><h2>Recently Played</h2><span>${recent.length} songs</span></div><div class="row">${recent.slice(0,12).map(t=>cardHTML("recent",t)).join("")}</div></div>`;
 }
 function renderSearch(){
   $("#app").innerHTML = `<h1 style="font-size:28px">Search</h1><div class="sb"><svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.200 12.600l5.100 5.100 1.400-1.400-5.100-5.100A7 7 0 0 0 10 3zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg><input id="qi" type="search" placeholder="Gaane, artist, mood dhundho..." enterkeyhint="search" autofocus></div><div id="res"><div class="empty">Gaane ya artist ka naam likho aur Enter dabao.</div></div>`;
@@ -218,11 +241,49 @@ function renderLiked(){
   LISTS.liked = liked;
   $("#app").innerHTML = `<h1 style="font-size:28px">Liked <span class="gt">Songs</span></h1><div style="margin-top:16px">${liked.length ? liked.map(t=>rowHTML("liked",t)).join("") : `<div class="empty">Abhi koi liked song nahi hai.<br>Kisi gaane ke heart par tap karo.</div>`}</div>`;
 }
+function renderLibrary(){
+  LISTS.liked = liked; LISTS.history = recent;
+  const seg = `<div class="seg">${[["liked","Liked"],["history","History"],["playlists","Playlists"]].map(([k,n])=>`<button data-lt="${k}" class="${libTab===k?"on":""}">${n}</button>`).join("")}</div>`;
+  let body = "";
+  if (libTab === "liked") body = liked.length ? liked.map(t=>rowHTML("liked",t)).join("") : `<div class="empty">Abhi koi liked song nahi hai.<br>Kisi gaane ke heart par tap karo.</div>`;
+  else if (libTab === "history") body = recent.length ? recent.map(t=>rowHTML("history",t)).join("") : `<div class="empty">Abhi tak kuch nahi suna.<br>Koi gaana chalao, yahan dikhega.</div>`;
+  else body = `<button class="btn wide" data-act="newpl">+ Nayi playlist</button>` + (pls.length ? pls.map(p=>`<button class="pc" data-plid="${p.id}"><div class="im">${I.list}</div><div><b>${esc(p.name)}</b><small>${p.tracks.length} songs</small></div></button>`).join("") : `<div class="empty">Koi playlist nahi hai.<br>Upar button se banao.</div>`);
+  $("#app").innerHTML = `<h1 style="font-size:28px">Your <span class="gt">Library</span></h1>${seg}${body}`;
+}
+function renderPlaylist(id){
+  const p = pls.find(x => x.id === id); if (!p) return go("library");
+  LISTS.pl = p.tracks;
+  $("#app").innerHTML = `<button class="bk" data-act="back">&#8592; Library</button><h1 style="font-size:26px">${esc(p.name)}</h1><div class="hi">${p.tracks.length} songs</div>
+  <div class="ph"><button class="btn" data-act="playall" data-id="${p.id}">Play all</button><button class="btn gh" data-act="delpl" data-id="${p.id}">Delete</button></div>
+  ${p.tracks.length ? p.tracks.map(t=>`<div class="li"><button class="lb" data-l="pl" data-id="${t.id}"><div class="im" style="background-image:url(${thumb(t)})"></div><div class="m"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></div></button><button class="hb" data-rm="${t.id}" data-pid="${p.id}" aria-label="Remove">&#10005;</button></div>`).join("") : `<div class="empty">Playlist khali hai.<br>Player mein "Playlist" button se gaane add karo.</div>`}`;
+}
+function renderSettings(){
+  $("#app").innerHTML = `<div style="display:flex;align-items:center;gap:16px"><div class="av">${esc((uname||"A").charAt(0).toUpperCase())}</div><div><h1 style="font-size:24px">${esc(uname||"Aman")}</h1><div class="hi">Aman Music</div></div></div>
+  <div class="set"><h4>Profile naam</h4><input id="nm" maxlength="20" value="${esc(uname)}" placeholder="Apna naam"></div>
+  <div class="set"><h4>Data</h4><button class="btn gh wide" data-act="clr-hist">History saaf karo</button><button class="btn gh wide" data-act="clr-liked">Liked songs hatao</button><button class="btn gh wide" data-act="clr-pl">Saari playlists hatao</button></div>
+  <div class="set"><h4>App ke baare mein</h4><p>Aman Music v1.1. Gaane YouTube ke official player se chalte hain, isliye YouTube ke ads aur screen-off ki limit app mein bhi rehti hai.</p></div>
+  <button class="btn wide" data-act="home" style="margin-top:20px">Home par jao</button>`;
+}
 function go(t){
   tab = t;
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ({home:renderHome, search:renderSearch, liked:renderLiked})[t]();
+  ({home:renderHome, search:renderSearch, library:renderLibrary, settings:renderSettings})[t]();
   $("#app").scrollTop = 0;
+}
+function addToPl(id, t){
+  const p = pls.find(x => x.id === id); if (!p || !t) return;
+  if (p.tracks.some(x => x.id === t.id)) return toast("Ye gaana pehle se playlist mein hai");
+  p.tracks.push({id:t.id, title:t.title, artist:t.artist}); sv("pls", pls); toast("Playlist mein add ho gaya");
+}
+function openPlSheet(t){
+  sheetTrack = t;
+  $("#qb").innerHTML = `<h3>${t ? "Playlist mein add karo" : "Nayi playlist"}</h3>` + (t ? pls.map(p=>`<button class="li" data-addto="${p.id}"><div class="im pi">${I.list}</div><div class="m"><b>${esc(p.name)}</b><small>${p.tracks.length} songs</small></div></button>`).join("") : "") + `<div class="nw"><input id="npn" maxlength="40" placeholder="Nayi playlist ka naam"><button class="btn" data-act="mk">Banao</button></div>`;
+  $("#q").classList.add("open");
+}
+function arm(btn, fn){
+  if (btn.dataset.armed) { fn(); return }
+  btn.dataset.armed = 1; const o = btn.textContent; btn.textContent = "Pakka? Dobara tap karo";
+  setTimeout(() => { delete btn.dataset.armed; btn.textContent = o }, 2500);
 }
 
 /* ====== PLAYER ====== */
@@ -252,7 +313,7 @@ function start(){
   $("#mi").style.backgroundImage = `url(${thumb(t)})`;
   $("#mt").textContent = $("#ft").textContent = t.title;
   $("#ma").textContent = $("#fa").textContent = t.artist;
-  recent = [t, ...recent.filter(x => x.id !== t.id)].slice(0, 15); sv("recent", recent);
+  recent = [t, ...recent.filter(x => x.id !== t.id)].slice(0, 50); sv("recent", recent);
   if (ready) yt.loadVideoById(t.id); else toast("Player load ho raha hai...");
   if ("mediaSession" in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({title:t.title, artist:t.artist, artwork:[{src:thumb(t), sizes:"480x360", type:"image/jpeg"}]});
@@ -309,7 +370,7 @@ $("#mpp").innerHTML = $("#pp").innerHTML = I.play;
 $("#mnx").innerHTML = $("#nxt").innerHTML = I.next;
 $("#prv").innerHTML = I.prev;
 $("#shuf").innerHTML = I.shuf; $("#rep").innerHTML = I.rep;
-$("#sleep").innerHTML = I.moon + "Sleep"; $("#share").innerHTML = I.share + "Share";
+$("#sleep").innerHTML = I.moon + "Sleep"; $("#share").innerHTML = I.share + "Share"; $("#addpl").innerHTML = I.list + "Playlist";
 $("#mpp").onclick = $("#pp").onclick = togglePP;
 $("#mnx").onclick = $("#nxt").onclick = () => next(false);
 $("#prv").onclick = prev;
@@ -335,14 +396,42 @@ $("#fq").onclick = () => {
   $("#q").classList.add("open");
 };
 $("#q").onclick = e => {
-  const b = e.target.closest("[data-qi]");
-  if (b) { idx = +b.dataset.qi; start() }
-  if (b || e.target.id === "q") $("#q").classList.remove("open");
+  if (e.target.id === "q") { $("#q").classList.remove("open"); return }
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.qi !== undefined) { idx = +b.dataset.qi; start(); $("#q").classList.remove("open") }
+  else if (b.dataset.addto) { addToPl(b.dataset.addto, sheetTrack); $("#q").classList.remove("open") }
+  else if (b.dataset.act === "mk") {
+    const v = $("#npn").value.trim(); if (!v) { toast("Playlist ka naam likho"); return }
+    const p = {id:"p"+Date.now(), name:v.slice(0,40), tracks:[]}; pls.unshift(p); sv("pls", pls);
+    if (sheetTrack) addToPl(p.id, sheetTrack);
+    $("#q").classList.remove("open");
+    if (tab === "library") { libTab = "playlists"; renderLibrary() }
+  }
 };
+$("#addpl").onclick = () => { if (cur()) openPlSheet(cur()); else toast("Pehle koi gaana chalao") };
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.tab));
+$("#app").addEventListener("input", e => { if (e.target.id === "nm") { uname = e.target.value.slice(0,20); sv("name", uname) } });
 $("#app").addEventListener("click", e => {
+  const a = e.target.closest("[data-act]");
+  if (a) {
+    const k = a.dataset.act, id = a.dataset.id;
+    if (k === "settings") go("settings");
+    else if (k === "home") go("home");
+    else if (k === "newpl") openPlSheet(null);
+    else if (k === "back") { libTab = "playlists"; go("library") }
+    else if (k === "playall") { const p = pls.find(x => x.id === id); if (p && p.tracks.length) { LISTS.pl = p.tracks; play("pl", p.tracks[0].id) } else toast("Playlist khali hai") }
+    else if (k === "delpl") arm(a, () => { pls = pls.filter(x => x.id !== id); sv("pls", pls); libTab = "playlists"; go("library"); toast("Playlist hat gayi") });
+    else if (k === "clr-hist") arm(a, () => { recent = []; sv("recent", recent); toast("History saaf") });
+    else if (k === "clr-liked") arm(a, () => { liked = []; sv("liked", liked); syncLike(); toast("Liked songs hat gaye") });
+    else if (k === "clr-pl") arm(a, () => { pls = []; sv("pls", pls); toast("Playlists hat gayi") });
+    return;
+  }
+  const lt = e.target.closest("[data-lt]"); if (lt) { libTab = lt.dataset.lt; renderLibrary(); return }
+  const pc = e.target.closest("[data-plid]"); if (pc) { renderPlaylist(pc.dataset.plid); return }
+  const rm = e.target.closest("[data-rm]");
+  if (rm) { const p = pls.find(x => x.id === rm.dataset.pid); if (p) { p.tracks = p.tracks.filter(x => x.id !== rm.dataset.rm); sv("pls", pls); renderPlaylist(p.id) } return }
   const h = e.target.closest("[data-h]");
-  if (h) { const t = (LISTS[h.dataset.l]||[]).find(x => x.id === h.dataset.h); toggleLike(t); h.classList.toggle("on", isLiked(h.dataset.h)); if (tab==="liked") renderLiked(); return }
+  if (h) { const t = (LISTS[h.dataset.l]||[]).find(x => x.id === h.dataset.h); toggleLike(t); h.classList.toggle("on", isLiked(h.dataset.h)); if (tab==="library") renderLibrary(); return }
   const c = e.target.closest("[data-id]");
   if (c) play(c.dataset.l, c.dataset.id);
 });
